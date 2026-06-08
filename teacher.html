@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Halaman Guru - Hasil Kuis</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell wide">
+    <section id="teacher-login" class="screen card active">
+      <div class="badge">Halaman Guru</div>
+      <h1>Rekap Hasil Siswa</h1>
+      <p>Masukkan password guru untuk melihat nilai siswa.</p>
+      <label for="teacher-password" class="input-label">Password guru</label>
+      <input id="teacher-password" type="password" placeholder="Masukkan password" />
+      <p id="login-warning" class="warning" aria-live="polite"></p>
+      <button id="login-btn" class="primary-btn">Masuk</button>
+      <a class="teacher-link" href="index.html">Kembali ke game siswa</a>
+    </section>
+
+    <section id="teacher-dashboard" class="screen card">
+      <div class="dashboard-header">
+        <div>
+          <div class="badge">Dashboard Guru</div>
+          <h1>Data Hasil Kuis</h1>
+          <p id="storage-info" class="subtitle"></p>
+        </div>
+        <div class="dashboard-actions">
+          <button id="refresh-btn" class="primary-btn small-btn">Muat Ulang</button>
+          <button id="export-btn" class="ghost-btn small-btn">Unduh CSV</button>
+          <button id="clear-local-btn" class="danger-btn small-btn">Hapus Data Lokal</button>
+          <button id="logout-btn" class="ghost-btn small-btn">Keluar</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nama Siswa</th>
+              <th>Skor</th>
+              <th>Benar</th>
+              <th>Salah</th>
+              <th>Waktu</th>
+              <th>Tanggal</th>
+            </tr>
+          </thead>
+          <tbody id="result-table-body"></tbody>
+        </table>
+      </div>
+      <p id="empty-message" class="empty-message"></p>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="teacher.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Game Kuis Bahasa Arab - Mufrodat Hewan</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section id="start-screen" class="screen card active">
+      <div class="badge">Kelas 3 MI</div>
+      <h1>Petualangan Mufrodat Hewan</h1>
+      <p class="subtitle">Game kuis Bahasa Arab tentang nama-nama hewan.</p>
+      <div class="hero-icons" aria-hidden="true">🐱 🐘 🐟 🐦</div>
+      <button id="go-name-btn" class="primary-btn">Mulai Bermain</button>
+      <a class="teacher-link" href="teacher.html">Masuk halaman guru</a>
+    </section>
+
+    <section id="name-screen" class="screen card">
+      <h2>Masukkan Nama Siswa</h2>
+      <p>Tulis nama Kakak sebelum mulai kuis.</p>
+      <label for="student-name" class="input-label">Nama siswa</label>
+      <input id="student-name" type="text" placeholder="Contoh: Ahmad" maxlength="40" />
+      <p id="name-warning" class="warning" aria-live="polite"></p>
+      <button id="start-quiz-btn" class="primary-btn">Mulai Kuis</button>
+      <button id="back-start-btn" class="ghost-btn">Kembali</button>
+    </section>
+
+    <section id="quiz-screen" class="screen card">
+      <div class="top-row">
+        <span id="student-display" class="pill"></span>
+        <span id="score-display" class="pill">Skor: 0</span>
+      </div>
+
+      <div class="progress-area">
+        <div class="progress-text">
+          <span id="question-number">Soal 1 dari 15</span>
+          <span id="timer-display">00:00</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+      </div>
+
+      <h2 id="question-text" class="question-text"></h2>
+      <div id="answer-area" class="answer-grid"></div>
+
+      <div id="feedback-box" class="feedback-box hidden" aria-live="polite"></div>
+      <button id="next-btn" class="primary-btn hidden">Soal Berikutnya</button>
+    </section>
+
+    <section id="result-screen" class="screen card result-card">
+      <div class="badge">Hasil Akhir</div>
+      <h2 id="result-title">Hebat!</h2>
+      <div class="result-grid">
+        <div>
+          <span>Nama</span>
+          <strong id="result-name"></strong>
+        </div>
+        <div>
+          <span>Jawaban Benar</span>
+          <strong id="result-correct"></strong>
+        </div>
+        <div>
+          <span>Jawaban Salah</span>
+          <strong id="result-wrong"></strong>
+        </div>
+        <div>
+          <span>Skor Akhir</span>
+          <strong id="result-score"></strong>
+        </div>
+        <div>
+          <span>Waktu Pengerjaan</span>
+          <strong id="result-time"></strong>
+        </div>
+      </div>
+      <p id="motivation" class="motivation"></p>
+      <p id="save-status" class="save-status"></p>
+      <button id="restart-btn" class="primary-btn">Main Lagi</button>
+    </section>
+  </main>
+
+  <!-- Firebase compat CDN. Aman dibiarkan walau Firebase belum dipakai. -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="questions.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
